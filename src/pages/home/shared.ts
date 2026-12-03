@@ -13,7 +13,8 @@ export const themes: ThemeItem[] = [
   { value: "rose-red", label: "玫瑰红", color: "#fb7185", rgb: "251, 113, 133" },
   { value: "coral-orange", label: "珊瑚橙", color: "#fb923c", rgb: "251, 146, 60" },
   { value: "light-mode", label: "亮色", color: "#3b82f6", rgb: "59, 130, 246" },
-  { value: "night-mode", label: "暗色", color: "#0f172a", rgb: "15, 23, 42" },
+  { value: "night-mode", label: "暗色", color: "#94a3b8", rgb: "148, 163, 184" },
+  { value: "night-black", label: "纯黑", color: "#000000", rgb: "0, 0, 0" },
 ];
 
 export const THEME_DEFAULT = themes[0].value

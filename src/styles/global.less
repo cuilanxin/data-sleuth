@@ -97,11 +97,20 @@ body {
   }
 
   &[data-theme='night-mode'] {
-    --accent: #0f172a;
-    --accent-rgb: 15, 23, 42;
-    --glow2-rgb: 30, 41, 59;
+    --accent: #94a3b8;
+    --accent-rgb: 148, 163, 184;
+    --glow2-rgb: 71, 85, 105;
     --bg-base: #06080f;
     --text-color: #f8fafc;
-    --glow-strength: 0.3;
+    --glow-strength: 0.45;
+  }
+
+  &[data-theme='night-black'] {
+    --accent: #000000;
+    --accent-rgb: 0, 0, 0;
+    --glow2-rgb: 0, 0, 0;
+    --bg-base: #06080f;
+    --text-color: #f8fafc;
+    --glow-strength: 0.2;
   }
 }

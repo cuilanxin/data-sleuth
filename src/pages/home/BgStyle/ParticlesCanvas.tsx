@@ -20,9 +20,8 @@ function ParticlesCanvas() {
   const themeItem = themes.find(it => it.value === theme);
 
   const accent = themeItem?.rgb || "167, 139, 250";
-  const bright = brighten(accent);
-  const colorRef = useRef({ accent, bright });
-  colorRef.current = { accent, bright };
+  const bright = themeItem?.label === '纯黑'? accent : brighten(accent);
+
 
   useEffect(() => {
     const canvas: HTMLCanvasElement = canvasRef.current!;
@@ -51,7 +50,6 @@ function ParticlesCanvas() {
     window.addEventListener("resize", resize);
 
     const timer = setInterval(() => {
-      const { accent, bright } = colorRef.current;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
@@ -88,7 +86,7 @@ function ParticlesCanvas() {
       clearInterval(timer);
       window.removeEventListener("resize", resize);
     };
-  }, []);
+  }, [themeItem]);
 
   return <canvas ref={canvasRef} className={styles.particles} />;
 }
