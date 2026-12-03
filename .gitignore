@@ -3,5 +3,5 @@
 /node_modules/
 /dist/
 /*.tsbuildinfo
-/tsconfig.tsbuildinfo/
-/tsconfig.node.tsbuildinfo/
+/tsconfig.tsbuildinfo
+tsconfig.node.tsbuildinfo
