@@ -2,3 +2,4 @@
 /.security/
 /node_modules/
 /dist/
+*.tsbuildinfo
