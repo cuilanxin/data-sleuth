@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Avatar, Badge, Dropdown, Tag } from 'antd'
+import { Avatar, Dropdown } from 'antd'
 import {
   UserOutlined,
   WhatsAppOutlined,
@@ -71,7 +71,7 @@ function GlobalStatusBar() {
   return (
     <header className={styles['container']}>
       <Dropdown
-        placement="bottomLeft"
+        placement="bottomRight"
         arrow
         menu={{
           items: themeItems,

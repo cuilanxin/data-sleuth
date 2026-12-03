@@ -19,11 +19,12 @@ body {
 }
 
 a {
-  color: red;
+  color: var(--theme-color);
+  transition: filter 0.2s;
 
   &:hover {
     cursor: pointer;
-    color: #f5222d;
+    filter: brightness(1.25);
   }
 }
 
@@ -35,8 +36,44 @@ a {
 
 
 body {
-  &[data-theme='amber_gold'] {
+  // 派生变量：跟随各主题的 --accent 系列自动更新
+  --theme-color: var(--accent);
+  --theme-color-rgb: var(--accent-rgb);
+  --accent-glow: rgba(var(--accent-rgb), 0.45);
 
+  &[data-theme='bright-violet'] {
+    --accent: #a78bfa;
+    --accent-rgb: 167, 139, 250;
+    --glow2-rgb: 103, 232, 249;
   }
 
+  &[data-theme='amber-gold'] {
+    --accent: #fbbf24;
+    --accent-rgb: 251, 191, 36;
+    --glow2-rgb: 251, 146, 60;
+  }
+
+  &[data-theme='emerald-green'] {
+    --accent: #34d399;
+    --accent-rgb: 52, 211, 153;
+    --glow2-rgb: 45, 212, 191;
+  }
+
+  &[data-theme='sky-blue'] {
+    --accent: #38bdf8;
+    --accent-rgb: 56, 189, 248;
+    --glow2-rgb: 129, 140, 248;
+  }
+
+  &[data-theme='rose-red'] {
+    --accent: #fb7185;
+    --accent-rgb: 251, 113, 133;
+    --glow2-rgb: 192, 132, 252;
+  }
+
+  &[data-theme='coral-orange'] {
+    --accent: #fb923c;
+    --accent-rgb: 251, 146, 60;
+    --glow2-rgb: 251, 191, 36;
+  }
 }

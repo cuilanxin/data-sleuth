@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { THEME_DEFAULT, ThemeItem, themes } from './shared';
+import { THEME_DEFAULT } from './shared';
 
 export interface ContextValue {
   /** 当前激活的应用 key（用于任务栏与桌面联动） */
@@ -23,7 +23,7 @@ export function ContextProvider({ children }: { children: ReactNode }) {
       theme, 
       setTheme
     }),
-    [activeAppKey],
+    [activeAppKey, theme],
   )
 
   useEffect(() => {
