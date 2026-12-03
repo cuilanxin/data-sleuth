@@ -1,0 +1,39 @@
+.statusBar {
+  flex: 0 0 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  background: rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(20px);
+  color: #fff;
+  font-size: 13px;
+  user-select: none;
+  z-index: 10;
+}
+
+.left,
+.right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.appleLogo {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.9;
+}
+
+.appName {
+  font-weight: 600;
+}
+
+.date,
+.time {
+  letter-spacing: 0.3px;
+}
