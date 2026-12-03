@@ -8,6 +8,7 @@ function Home() {
   return (
     <ContextProvider>
       <div className={styles.desktop}>
+        <h1 className={styles['desktop-desc']}>卫辉数侦战略平台</h1>
         <GlobalStatusBar />
         <AppMain />
         <Taskbar />

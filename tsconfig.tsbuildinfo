@@ -1,1 +1,0 @@
-{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/appmain/index.tsx","./src/components/errorboundary/index.tsx","./src/components/globalstatusbar/index.tsx","./src/components/taskbar/index.tsx","./src/context/appcontext.tsx","./src/pages/home/index.tsx","./src/pages/not-found/index.tsx","./src/router/index.tsx"],"version":"5.9.3"}

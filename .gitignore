@@ -2,6 +2,6 @@
 /.security/
 /node_modules/
 /dist/
-/*.tsbuildinfo
-/tsconfig.tsbuildinfo
+*.tsbuildinfo
+tsconfig.tsbuildinfo
 tsconfig.node.tsbuildinfo

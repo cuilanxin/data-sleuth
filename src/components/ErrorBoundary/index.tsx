@@ -4,7 +4,7 @@ import styles from './index.module.less'
 
 interface Props {
   children: ReactNode
-  // navigate: (path: string) => void
+  navigate: (path: string) => void
 }
 
 interface State {
@@ -25,7 +25,7 @@ export default class ErrorBoundary extends Component<Props, State> {
 
   handleReset = () => {
     this.setState({ hasError: false, error: undefined })
-    window.location.href = '/'
+    this.props.navigate('/')
   }
 
   render() {

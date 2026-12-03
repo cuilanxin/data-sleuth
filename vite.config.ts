@@ -9,6 +9,11 @@ export default defineConfig({
       '@': path.resolve(__dirname, 'src'),
     },
   },
+  css: {
+    modules: {
+      localsConvention: 'dashes',
+    },
+  },
   server: {
     port: 5173,
     open: true,
