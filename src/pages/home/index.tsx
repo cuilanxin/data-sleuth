@@ -4,15 +4,22 @@ import AppMain from '@/pages/home/AppMain'
 import Taskbar from '@/pages/home/Taskbar'
 import styles from './index.module.less'
 
-function Home() {
+function App() {
   return (
-    <ContextProvider>
       <div className={styles.desktop}>
         <h1 className={styles['desktop-desc']}>卫辉数侦战略平台</h1>
         <GlobalStatusBar />
         <AppMain />
         <Taskbar />
       </div>
+  )
+}
+
+function Home() {
+
+  return (
+    <ContextProvider>
+      <App />
     </ContextProvider>
   )
 }

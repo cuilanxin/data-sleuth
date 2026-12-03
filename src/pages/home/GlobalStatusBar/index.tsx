@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react'
-import { Avatar, Badge, Dropdown } from 'antd'
+import { Avatar, Badge, Dropdown, Tag } from 'antd'
 import {
   UserOutlined,
   WhatsAppOutlined,
-  LogoutOutlined
+  LogoutOutlined,
+  FireFilled
 } from '@ant-design/icons'
 import styles from './index.module.less'
 import moment from 'moment'
 import { ItemType } from 'antd/es/menu/interface'
+import { themes } from '../shared'
+import { useHomeContext } from '../context'
 
 
 console.log('cuilanxin styles', styles)
@@ -27,6 +30,8 @@ const currentUser = { name: '管理员' }
 
 
 function GlobalStatusBar() {
+  const { theme, setTheme } = useHomeContext()
+
   const [now, setNow] = useState<string>(moment(new Date()).format('YYYY-MM-DD HH:mm:ss'))
 
   useEffect(() => {
@@ -38,6 +43,13 @@ function GlobalStatusBar() {
       clearInterval(timer)
     }
   }, [setNow])
+
+  const themeItems: ItemType[] = themes.map(it => ({
+    key: it.value,
+    label: <span style={{ color: it.color }}>{it.label}</span>,
+  }))
+
+  const themeLabel = themes.find(it => it.value === theme)?.label || '';
 
   const avatarItems: ItemType[] = [
     {
@@ -55,8 +67,24 @@ function GlobalStatusBar() {
       label: '退出登录',
     },
   ]
+
   return (
     <header className={styles['container']}>
+      <Dropdown
+        placement="bottomLeft"
+        arrow
+        menu={{
+          items: themeItems,
+          onClick: it => { setTheme(it.key) }
+        }}
+        className={styles['container-theme']}
+      >
+        <div onClick={(e) => e.preventDefault()}>
+          <Avatar size={24} icon={<FireFilled />} className={styles['container-theme-img']} />
+          <div className={styles['container-theme-name']}>主题：{themeLabel}</div>
+        </div>
+      </Dropdown>
+
       {/* <div>显示桌面</div> */}
 
       <div className={styles['container-duty']}>
