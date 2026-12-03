@@ -6,9 +6,9 @@
   display: flex;
   flex-direction: column;
   background:
-    radial-gradient(ellipse 60% 40% at 50% -5%, rgba(var(--accent-rgb), 0.18), transparent),
-    linear-gradient(135deg, rgba(var(--accent-rgb), 0.22) 0%, rgba(var(--glow2-rgb), 0.15) 100%),
-    #1b1e2b;
+    radial-gradient(ellipse 60% 40% at 50% -5%, rgba(var(--accent-rgb), calc(0.18 * var(--glow-strength))), transparent),
+    linear-gradient(135deg, rgba(var(--accent-rgb), calc(0.22 * var(--glow-strength))) 0%, rgba(var(--glow2-rgb), calc(0.15 * var(--glow-strength))) 100%),
+    var(--bg-base);
 
   &-desc {
     text-align: center;
@@ -17,7 +17,7 @@
     right: 0;
     bottom: 100px;
     letter-spacing: 10px;
-    color: #fff;
+    color: var(--text-color);
     font-weight: 400;
     font-size: 38px;
   }  

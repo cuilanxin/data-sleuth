@@ -9,9 +9,9 @@
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(ellipse 50% 35% at 50% -5%, rgba(var(--accent-rgb), 0.26), transparent),
-    radial-gradient(ellipse 40% 30% at 85% 105%, rgba(var(--glow2-rgb), 0.34), transparent),
-    radial-gradient(ellipse 40% 30% at 12% 105%, rgba(var(--glow2-rgb), 0.24), transparent);
+    radial-gradient(ellipse 50% 35% at 50% -5%, rgba(var(--accent-rgb), calc(0.26 * var(--glow-strength))), transparent),
+    radial-gradient(ellipse 40% 30% at 85% 105%, rgba(var(--glow2-rgb), calc(0.34 * var(--glow-strength))), transparent),
+    radial-gradient(ellipse 40% 30% at 12% 105%, rgba(var(--glow2-rgb), calc(0.24 * var(--glow-strength))), transparent);
   pointer-events: none;
 }
 
@@ -19,8 +19,8 @@
   position: fixed;
   inset: 0;
   background-image:
-    linear-gradient(rgba(var(--accent-rgb), 0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(var(--accent-rgb), 0.12) 1px, transparent 1px);
+    linear-gradient(rgba(var(--accent-rgb), calc(0.12 * var(--glow-strength))) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--accent-rgb), calc(0.12 * var(--glow-strength))) 1px, transparent 1px);
   background-size: 56px 56px;
   -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, transparent 30%, #000 100%);
   mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, transparent 30%, #000 100%);
@@ -40,7 +40,7 @@
 .orbitRing {
   position: absolute;
   border-radius: 50%;
-  border: 1px dashed rgba(var(--accent-rgb), 0.6);
+  border: 1px dashed rgba(var(--accent-rgb), calc(0.6 * var(--glow-strength)));
 
   &:nth-child(1) {
     inset: 0;
@@ -83,7 +83,7 @@
   position: fixed;
   width: 70vw;
   height: 3px;
-  background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.75), transparent);
+  background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), calc(0.75 * var(--glow-strength))), transparent);
   box-shadow: 0 0 24px var(--accent-glow);
   pointer-events: none;
   z-index: 2;

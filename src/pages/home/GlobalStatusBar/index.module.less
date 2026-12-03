@@ -4,14 +4,14 @@
   align-items: center;
   padding: 8px 16px;
   background: linear-gradient(to right,
-      rgba(0, 0, 0, 0.45) 0%,
-      rgba(0, 0, 0, 0.28) 50%,
-      rgba(0, 0, 0, 0.45) 100%);
+      rgba(var(--overlay-rgb), 0.45) 0%,
+      rgba(var(--overlay-rgb), 0.28) 50%,
+      rgba(var(--overlay-rgb), 0.45) 100%);
   backdrop-filter: blur(20px);
-  color: #fff;
+  color: var(--text-color);
   user-select: none;
   z-index: 10;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(var(--border-rgb), 0.12);
 
   &-theme {
      justify-self: start;
@@ -92,7 +92,8 @@
     &-time {
       cursor: pointer;
       margin-left: 4px;
-      color: rgba(255, 255, 255, 0.85);
+      color: var(--text-color);
+      opacity: 0.85;
       font-size: 14px;
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.3px;

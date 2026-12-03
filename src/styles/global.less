@@ -36,10 +36,18 @@ a {
 
 
 body {
+  // 基础变量：暗色主题默认值，白天/晚上模式在各自主题块中覆盖
+  --bg-base: #1b1e2b;
+  --text-color: #ffffff;
+  --overlay-rgb: 0, 0, 0;
+  --border-rgb: 255, 255, 255;
+  --panel-rgb: 255, 255, 255;
+  --glow-strength: 1;
+
   // 派生变量：跟随各主题的 --accent 系列自动更新
   --theme-color: var(--accent);
   --theme-color-rgb: var(--accent-rgb);
-  --accent-glow: rgba(var(--accent-rgb), 0.45);
+  --accent-glow: rgba(var(--accent-rgb), calc(0.45 * var(--glow-strength)));
 
   &[data-theme='bright-violet'] {
     --accent: #a78bfa;
@@ -75,5 +83,25 @@ body {
     --accent: #fb923c;
     --accent-rgb: 251, 146, 60;
     --glow2-rgb: 251, 191, 36;
+  }
+
+  &[data-theme='light-mode'] {
+    --accent: #3b82f6;
+    --accent-rgb: 59, 130, 246;
+    --glow2-rgb: 245, 158, 11;
+    --bg-base: #f4f6fa;
+    --text-color: #111827;
+    --overlay-rgb: 255, 255, 255;
+    --border-rgb: 0, 0, 0;
+    --panel-rgb: 0, 0, 0;
+  }
+
+  &[data-theme='night-mode'] {
+    --accent: #0f172a;
+    --accent-rgb: 15, 23, 42;
+    --glow2-rgb: 30, 41, 59;
+    --bg-base: #06080f;
+    --text-color: #f8fafc;
+    --glow-strength: 0.3;
   }
 }
