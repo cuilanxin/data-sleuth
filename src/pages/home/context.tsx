@@ -26,10 +26,6 @@ export function ContextProvider({ children }: { children: ReactNode }) {
     [activeAppKey, theme],
   )
 
-  useEffect(() => {
-    document.body.setAttribute('data-theme', theme)
-  }, [theme])
-
   return <Provider value={value}>{children}</Provider>
 }
 

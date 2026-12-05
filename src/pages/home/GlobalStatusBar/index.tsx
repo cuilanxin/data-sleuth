@@ -75,7 +75,10 @@ function GlobalStatusBar() {
         arrow
         menu={{
           items: themeItems,
-          onClick: it => { setTheme(it.key) }
+          onClick: it => { 
+            document.body.setAttribute('data-theme', theme)
+            setTheme(it.key) 
+          }
         }}
         className={styles['container-theme']}
       >
